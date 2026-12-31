@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KareHikaye Studio — 1080×1920 Chat Story Video Oluşturucu</title>
+  <meta name="description" content="Reels ve Shorts için 1080×1920 (9:16) dikey formatta sinematik mesajlaşma hikayeleri (Chat Story) üreten, Web Audio SFX ve 60 FPS video kayıt destekli tarayıcı içi stüdyo." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101318'/%3E%3Crect x='7' y='4' width='18' height='24' rx='4' fill='none' stroke='%2310b981' stroke-width='2.4'/%3E%3Cpath d='M11 11h10M11 16h6' stroke='%23eef1f5' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='2' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Üst Stüdyo Çubuğu -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <rect x="4" y="2" width="16" height="20" rx="3" stroke="currentColor" stroke-width="1.9"/>
+            <path d="M8 8h8M8 12h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            <circle cx="15.5" cy="16" r="1.6" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>KareHikaye Studio</h1>
+          <span class="brand-sub">9:16 Sinematik Chat Story</span>
+        </div>
+      </div>
+
+      <div class="topbar-center" role="group" aria-label="Hızlı Tema Seçici">
+        <button type="button" class="theme-pill is-active" id="topThemeWhatsApp" data-theme="whatsapp">
+          <span class="dot dot-wa"></span>
+          WhatsApp Dark
+        </button>
+        <button type="button" class="theme-pill" id="topThemeIMessage" data-theme="imessage">
+          <span class="dot dot-im"></span>
+          iMessage Dark
+        </button>
+      </div>
+
+      <div class="topbar-meta">
+        <span class="spec-badge" title="Gerçek Canvas Render Çözünürlüğü">1080×1920</span>
+        <span class="spec-badge">60 FPS</span>
+        <div class="status-chip" id="globalStatusChip">
+          <span class="status-led" id="globalStatusLed"></span>
+          <span id="globalStatusText">Hazır</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Ana Çalışma Alanı -->
+    <main class="workspace">
+      <!-- Sol Kontrol Paneli -->
+      <aside class="control-panel" aria-label="Stüdyo Kontrol Paneli">
+        <nav class="panel-tabs" role="tablist" aria-label="Panel Sekmeleri">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-scenario" id="tabBtnScenario" data-tab="scenario">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            Senaryo
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-appearance" id="tabBtnAppearance" data-tab="appearance">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Görünüm
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-audio" id="tabBtnAudio" data-tab="audio">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            Ses &amp; Efekt
+          </button>
+        </nav>
+
+        <div class="panel-scroll">
+          <!-- Sekme 1: Senaryo JSON -->
+          <section class="tab-pane is-active" id="tab-scenario" role="tabpanel" aria-labelledby="tabBtnScenario">
+            <div class="section-row">
+              <label for="templateSelect" class="field-label">Hazır Senaryo</label>
+              <div class="select-wrap">
+                <select id="templateSelect" class="studio-select">
+                  <option value="elevator">Asansör (4. Kat) — Gerilim</option>
+                  <option value="unknown">Bilinmeyen Numara — Gizem</option>
+                  <option value="intercom">Diyafon (02:47) — Ters Köşe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="editor-header">
+              <span class="field-label">Hikaye JSON</span>
+              <div class="editor-actions">
+                <button type="button" class="mini-btn" id="btnFormatJson" title="JSON biçimlendir">Biçimlendir</button>
+                <button type="button" class="mini-btn" id="btnResetJson" title="Varsayılan hikayeye dön">Sıfırla</button>
+              </div>
+            </div>
+
+            <div class="json-editor-wrap">
+              <textarea id="jsonEditor" class="json-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Hikaye JSON Editörü"></textarea>
+              <div class="json-status-bar">
+                <span id="jsonLineInfo">0 mesaj · ~0 sn</span>
+                <span id="jsonValidBadge" class="valid-badge">Geçerli JSON</span>
+              </div>
+            </div>
+
+            <div class="json-error" id="jsonError" role="alert" hidden></div>
+
+            <button type="button" class="btn-primary btn-block" id="btnApplyPlay">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Güncelle &amp; Oynat
+            </button>
+
+            <div class="hint-block">
+              <div class="hint-title">Desteklenen mesaj alanları</div>
+              <div class="hint-chips">
+                <code>"from": "in" | "out"</code>
+                <code>"effect": "shake"</code>
+                <code>"effect": "glitch"</code>
+                <code>"effect": "red_vignette"</code>
+                <code>"delay": 900</code>
+                <code>"typingDuration": 2200</code>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="editor-header">
+              <span class="field-label">Sahne Akışı (Tıkla → Atla)</span>
+              <span class="muted-meta" id="sceneCountMeta">0</span>
+            </div>
+            <div class="scene-list" id="sceneList" aria-label="Mesaj Listesi"></div>
+          </section>
+
+          <!-- Sekme 2: Görünüm -->
+          <section class="tab-pane" id="tab-appearance" role="tabpanel" aria-labelledby="tabBtnAppearance">
+            <div class="control-group">
+              <span class="group-title">Arayüz Teması</span>
+              <div class="theme-cards">
+                <button type="button" class="theme-card is-active" id="cardThemeWhatsApp" data-theme="whatsapp">
+                  <div class="tc-preview tc-wa">
+                    <span class="tc-b-in"></span>
+                    <span class="tc-b-out"></span>
+                  </div>
+                  <div class="tc-info">
+                    <strong>WhatsApp Dark</strong>
+                    <span>Doodle &amp; mavi tik</span>
+                  </div>
+                </button>
+                <button type="button" class="theme-card" id="cardThemeIMessage" data-theme="imessage">
+                  <div class="tc-preview tc-im">
+                    <span class="tc-b-in"></span>
+                    <span class="tc-b-out"></span>
+                  </div>
+                  <div class="tc-info">
+                    <strong>iMessage Dark</strong>
+                    <span>OLED &amp; Dynamic Island</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Kişi Başlığı</span>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inputContactName">Kişi Adı</label>
+                  <input type="text" id="inputContactName" class="studio-input" value="Defne" maxlength="32" />
+                </div>
+                <div class="field">
+                  <label for="inputContactInitials">Baş Harf</label>
+                  <input type="text" id="inputContactInitials" class="studio-input" value="DK" maxlength="3" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inputContactSubtitle">Çevrimiçi Metni</label>
+                  <input type="text" id="inputContactSubtitle" class="studio-input" value="Çevrimiçi" maxlength="32" />
+                </div>
+                <div class="field">
+                  <label for="inputAvatarColor">Avatar Rengi</label>
+                  <div class="color-field">
+                    <input type="color" id="inputAvatarColor" value="#246c64" />
+                    <span id="avatarColorHex">#246c64</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Durum Çubuğu</span>
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="inputStatusTime">Saat</label>
+                  <input type="text" id="inputStatusTime" class="studio-input" value="03:14" maxlength="8" />
+                </div>
+                <div class="field">
+                  <label for="selectNetwork">Bağlantı</label>
+                  <select id="selectNetwork" class="studio-select">
+                    <option value="5G" selected>5G</option>
+                    <option value="4.5G">4.5G</option>
+                    <option value="LTE">LTE</option>
+                    <option value="Wi-Fi">Wi-Fi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeBattery">Pil Yüzdesi</label>
+                  <span id="valBattery">14%</span>
+                </div>
+                <input type="range" id="rangeBattery" min="1" max="100" step="1" value="14" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeSignal">Sinyal Gücü</label>
+                  <span id="valSignal">3 / 4</span>
+                </div>
+                <input type="range" id="rangeSignal" min="1" max="4" step="1" value="3" />
+              </div>
+              <div class="field">
+                <label for="inputDatePill">Tarih Etiketi</label>
+                <input type="text" id="inputDatePill" class="studio-input" value="BUGÜN" maxlength="24" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Tempo &amp; Tipografi</span>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeTypingSpeed">“yazıyor...” Hızı</label>
+                  <span id="valTypingSpeed">1.0×</span>
+                </div>
+                <input type="range" id="rangeTypingSpeed" min="0.5" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeDelayScale">Mesaj Arası Bekleme</label>
+                  <span id="valDelayScale">1.0×</span>
+                </div>
+                <input type="range" id="rangeDelayScale" min="0.4" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeFontScale">Yazı &amp; Balon Ölçeği</label>
+                  <span id="valFontScale">100%</span>
+                </div>
+                <input type="range" id="rangeFontScale" min="88" max="116" step="2" value="100" />
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Sinematik Üst Katman</span>
+              <div class="toggle-row">
+                <div>
+                  <strong>Film Greni</strong>
+                  <span>Hafif analog doku katmanı</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleGrain" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeGrain">Gren Yoğunluğu</label>
+                  <span id="valGrain">28%</span>
+                </div>
+                <input type="range" id="rangeGrain" min="0" max="100" step="2" value="28" />
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Gerilim Vinyeti</strong>
+                  <span>Kenarlarda yumuşak sinematik karartma</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleVignette" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeVignette">Vinyet Gücü</label>
+                  <span id="valVignette">38%</span>
+                </div>
+                <input type="range" id="rangeVignette" min="0" max="100" step="2" value="38" />
+              </div>
+            </div>
+          </section>
+
+          <!-- Sekme 3: Ses & Efekt -->
+          <section class="tab-pane" id="tab-audio" role="tabpanel" aria-labelledby="tabBtnAudio">
+            <div class="control-group">
+              <span class="group-title">Prosedürel SFX (Web Audio API)</span>
+              <div class="toggle-row">
+                <div>
+                  <strong>Ses Efektleri (SFX)</strong>
+                  <span>Harici dosya gerektirmeden üretilir</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleSfx" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeSfxVol">SFX Ses Seviyesi</label>
+                  <span id="valSfxVol">85%</span>
+                </div>
+                <input type="range" id="rangeSfxVol" min="0" max="100" step="1" value="85" />
+              </div>
+
+              <div class="sfx-test-grid">
+                <button type="button" class="test-btn" id="btnTestIncoming">
+                  <span class="tb-dot dot-wa"></span>
+                  Gelen Ping
+                </button>
+                <button type="button" class="test-btn" id="btnTestOutgoing">
+                  <span class="tb-dot dot-im"></span>
+                  Giden Pop
+                </button>
+                <button type="button" class="test-btn" id="btnTestTwist">
+                  <span class="tb-dot dot-red"></span>
+                  Twist Darbe
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Fon Müziği (İsteğe Bağlı)</span>
+              <label class="dropzone" id="bgmDropzone" for="bgmFileInput">
+                <input type="file" id="bgmFileInput" accept=".mp3,.wav,.ogg,.m4a,audio/*" hidden />
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                <strong id="bgmFileLabel">MP3 / WAV dosyası seç veya bırak</strong>
+                <span id="bgmFileMeta">Kayıt sırasında videoya otomatik mikslenir</span>
+              </label>
+
+              <div class="bgm-active-row" id="bgmActiveRow" hidden>
+                <span id="bgmDurationText" class="muted-meta">00:00</span>
+                <button type="button" class="mini-btn mini-btn-danger" id="btnRemoveBgm">Kaldır</button>
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-head">
+                  <label for="rangeBgmVol">Fon Müziği Seviyesi</label>
+                  <span id="valBgmVol">32%</span>
+                </div>
+                <input type="range" id="rangeBgmVol" min="0" max="100" step="1" value="32" />
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>Dahili Gerilim Ambiyansı</strong>
+                  <span>Prosedürel koyu sub-bass atmosferi</span>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="toggleDrone" />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="group-title">Ters Köşe Efekt Önizleme</span>
+              <div class="sfx-test-grid">
+                <button type="button" class="test-btn test-btn-fx" id="btnFxShake">
+                  Shake
+                </button>
+                <button type="button" class="test-btn test-btn-fx" id="btnFxGlitch">
+                  RGB Glitch
+                </button>
+                <button type="button" class="test-btn test-btn-fx" id="btnFxVignette">
+                  Red Vignette
+                </button>
+              </div>
+              <p class="field-help">
+                Herhangi bir mesaja <code>"effect": "shake"</code>, <code>"glitch"</code> veya <code>"red_vignette"</code> eklendiğinde mesaj ekrana düştüğü anda ilgili efekt ve sub-bass darbesi tetiklenir.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Alt Sabit Video Kayıt Çubuğu -->
+        <footer class="export-footer">
+          <div class="recording-progress" id="recordingProgress" hidden>
+            <div class="rp-top">
+              <span class="rp-label">
+                <span class="rec-pulse"></span>
+                <span id="recPhaseText">Kaydediliyor…</span>
+              </span>
+              <span id="recTimerText" class="mono">00:00 / 00:00</span>
+            </div>
+            <div class="rp-bar">
+              <div class="rp-fill" id="recProgressFill"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-export" id="btnExportVideo">
+            <span class="rec-dot" id="exportBtnDot"></span>
+            <span id="exportBtnLabel">1080×1920 Video Kaydet (60 FPS)</span>
+          </button>
+          <div class="export-meta">
+            <span>VP9 / WebM · 12 Mbps</span>
+            <span id="exportSupportLabel">Kayıt motoru hazır</span>
+          </div>
+        </footer>
+      </aside>
+
+      <!-- Sağ 9:16 Canlı Önizleme Sahnesi -->
+      <section class="preview-stage" aria-label="9:16 Canlı Önizleme">
+        <div class="stage-toolbar">
+          <div class="stage-info">
+            <span class="mono" id="canvasSizeReadout">1080 × 1920 px</span>
+            <span class="dot-sep">•</span>
+            <span id="fpsReadout" class="mono">60 fps hedef</span>
+          </div>
+
+          <div class="stage-toggles">
+            <button type="button" class="stage-btn" id="btnToggleSafeZone" aria-pressed="false" title="Reels / Shorts güvenli alan çizgilerini göster">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2" width="16" height="20" rx="2" stroke-dasharray="3 2"/><rect x="7" y="6" width="10" height="10" rx="1"/></svg>
+              Safe Zone
+            </button>
+            <button type="button" class="stage-btn is-active" id="btnQuickAudio" aria-pressed="true" title="Sesi aç/kapat">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Ses Açık
+            </button>
+            <button type="button" class="stage-btn is-active" id="btnQuickGrain" aria-pressed="true" title="Film greni aç/kapat">
+              Gren
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-stage-area">
+          <div class="phone-canvas-frame" id="canvasFrame">
+            <!-- Gerçek 1080×1920 render canvas (sadece CSS ile ölçeklenir) -->
+            <canvas id="renderCanvas" width="1080" height="1920"></canvas>
+
+            <!-- Reels / Shorts Safe Zone (yalnızca önizlemede görünür, videoya kaydedilmez) -->
+            <div class="safe-zone-overlay" id="safeZoneOverlay" aria-hidden="true" hidden>
+              <div class="sz-top">
+                <span>ÜST GÜVENLİ ALAN · Başlık / Durum</span>
+              </div>
+              <div class="sz-right">
+                <div class="sz-icon-stub"></div>
+                <div class="sz-icon-stub"></div>
+                <div class="sz-icon-stub"></div>
+                <div class="sz-icon-stub"></div>
+                <span class="sz-right-label">Reels UI</span>
+              </div>
+              <div class="sz-bottom">
+                <span>ALT GÜVENLİ ALAN · Açıklama, Ses &amp; İlerleme Çubuğu</span>
+              </div>
+              <div class="sz-center-guide"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oynatma & Zaman Çizelgesi -->
+        <div class="transport-bar">
+          <button type="button" class="icon-btn" id="btnRestart" title="Başa Sar (R)" aria-label="Başa Sar">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+
+          <button type="button" class="play-btn" id="btnPlayPause" title="Oynat / Duraklat (Boşluk)" aria-label="Oynat veya Duraklat">
+            <svg id="playIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+
+          <div class="timeline-wrap">
+            <div class="timeline-track" id="timelineTrack" role="slider" tabindex="0" aria-label="Zaman Çizelgesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="timeline-fill" id="timelineFill"></div>
+              <div class="timeline-markers" id="timelineMarkers"></div>
+              <div class="timeline-thumb" id="timelineThumb"></div>
+            </div>
+          </div>
+
+          <div class="timecode mono" id="timecodeDisplay">00:00 / 00:00</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast" id="studioToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modüler JS (file:// ve HTTP sunucusunda derleme gerektirmeden çalışır) -->
+  <script defer src="./js/default-story.js"></script>
+  <script defer src="./js/themes.js"></script>
+  <script defer src="./js/audio-engine.js"></script>
+  <script defer src="./js/canvas-renderer.js"></script>
+  <script defer src="./js/recorder.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
